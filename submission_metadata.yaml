@@ -1,0 +1,57 @@
+team_name: "In ctrl"
+
+primary_contact:
+  name: "Harika Vatala"           
+  email: "harikavatala05@gmail.com"              
+  phone: "8074492993"          
+
+team_members:
+  - name: "Ritesh Routray"         
+    email: "riteshroutray2005@gmail.com"            
+    role: "ML Engineer"
+
+github_repo: "https://github.com/Ritesh-Routray/India_Runs_Hackathon"
+
+sandbox_link: "https://huggingface.co/spaces/rrgr8/redrob-ranker"
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+compute:
+  platform: "Windows 11 — Local Machine"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.12"
+  os: "Windows 11"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: true
+  pre_computation_time_minutes: 10
+
+ai_tools_used:
+  - "Antigravity (Google DeepMind)"
+
+ai_usage_summary: |
+  Used Antigravity AI assistant for architecture discussion, code review, and
+  debugging. No candidate data was fed to any external LLM. All ranking logic,
+  feature engineering, and disqualifier rules are original work.
+
+methodology_summary: |
+  Two-phase CPU-only pipeline for ranking 100,000 candidates against a Senior AI
+  Engineer JD. Phase A (offline): embed all profiles with BAAI/bge-small-en-v1.5
+  (384-dim). Phase B (ranked run, ~2 min): compute 9 feature scores (semantic
+  similarity, production ML depth, availability, skill assessments, career
+  trajectory, GitHub, notice period, logistics, market fit) with a weighted
+  composite. Three hard disqualifiers force final_score=0: F9 honeypot detection
+  (9 structural rules including fictional employers and Junior-title/senior-YoE
+  mismatch), an all-IT-services career filter, and a lateral-domain filter (CV/
+  robotics/speech primary focus). Top-500 selected via Reciprocal Rank Fusion
+  across F1+F2+F3+F5, then re-ranked with a two-pass cross-encoder ensemble
+  (MiniLM-L-2-v2 fast pass → MiniLM-L-12-v2 fine pass on top-50) to produce the
+  final top-100 with genuinely differentiated scores.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true

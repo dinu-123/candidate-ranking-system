@@ -1,0 +1,12 @@
+# Large binary / data files — not committed to repo
+embeddings.npy
+candidates.jsonl
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# OS
+.DS_Store
+Thumbs.db
